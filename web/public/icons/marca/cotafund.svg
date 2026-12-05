@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1254 1254" role="img" aria-labelledby="title">
+  <title id="title">CotaFund</title>
+  <defs>
+    <linearGradient id="electric" gradientUnits="userSpaceOnUse" x1="260" y1="580" x2="685" y2="205">
+      <stop stop-color="#0753F7"/>
+      <stop offset=".57" stop-color="#2F7BFF"/>
+      <stop offset=".78" stop-color="#27A4F4"/>
+      <stop offset="1" stop-color="#1870FA"/>
+    </linearGradient>
+    <linearGradient id="sapphire" gradientUnits="userSpaceOnUse" x1="727" y1="365" x2="1005" y2="926">
+      <stop stop-color="#1E75C9"/>
+      <stop offset=".51" stop-color="#1C4F8F"/>
+      <stop offset="1" stop-color="#082C66"/>
+    </linearGradient>
+    <linearGradient id="mint" gradientUnits="userSpaceOnUse" x1="329" y1="574" x2="667" y2="1036">
+      <stop stop-color="#85FFDB"/>
+      <stop offset=".27" stop-color="#53D3AB"/>
+      <stop offset="1" stop-color="#0AC59A"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#53F4EA" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#53F4EA" stop-opacity="0"/>
+    </radialGradient>
+    <path id="top" d="M627 190 809 296 808 419 765 444 683 394 472 524 472 687 436 667 436 575 363 531 241 605 241 418Z"/>
+    <path id="right" d="M839 314 1012 414 1012 837 809 966 695 896 695 846 781 794 781 527 646 450 683 428 765 478 837 436Z"/>
+    <path id="bottom" d="M242 638 363 565 409 592 409 682 618 804 760 721 760 782 667 838 667 910 778 977 628 1065 243 836Z"/>
+    <clipPath id="top-edge"><use href="#top"/></clipPath>
+    <clipPath id="right-edge"><use href="#right"/></clipPath>
+  </defs>
+  <use href="#top" fill="url(#electric)"/>
+  <use href="#right" fill="url(#sapphire)"/>
+  <use href="#bottom" fill="url(#mint)"/>
+  <g clip-path="url(#top-edge)">
+    <ellipse cx="791" cy="427" rx="113" ry="68" fill="url(#light)"/>
+  </g>
+  <g clip-path="url(#right-edge)">
+    <ellipse cx="690" cy="445" rx="112" ry="64" fill="url(#light)"/>
+    <ellipse cx="700" cy="856" rx="90" ry="82" fill="url(#light)" opacity=".65"/>
+  </g>
+</svg>

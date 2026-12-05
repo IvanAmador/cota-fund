@@ -1,0 +1,16 @@
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+.env
+.env.*
+!.env.example
+!contracts/.env.example
+node_modules/
+.next/
+web/.next/
+*.log
+contracts/deployments/31337.json
+
+web/.shots/
+web/.smoke/
+Docs/agent-shots/

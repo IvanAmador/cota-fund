@@ -1,0 +1,3 @@
+import {describe,it,expect} from "vitest";import {cotas,formatDuration,formatNumber} from "./format";
+describe("formatos",()=>{it("formata números em pt-BR",()=>expect(formatNumber(1234.5,2)).toBe("1.234,5"));it("formata duração",()=>expect(formatDuration(161)).toBe("2 min 41 s"))});
+describe("cotas",()=>{it("concorda singular e plural",()=>{expect(cotas(0n)).toBe("0 cotas");expect(cotas(1n)).toBe("1 cota");expect(cotas("1")).toBe("1 cota");expect(cotas(1500)).toBe("1.500 cotas")});it("mantém a precisão de bigint grande",()=>expect(cotas(9_007_199_254_740_993n)).toBe("9.007.199.254.740.993 cotas"))});

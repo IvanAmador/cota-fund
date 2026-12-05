@@ -1,0 +1,11 @@
+.git
+**/node_modules
+**/.next
+contracts
+Docs
+!Docs/test-results.md
+.env
+.env.*
+!.env.example
+**/*.log
+web/tsconfig.tsbuildinfo

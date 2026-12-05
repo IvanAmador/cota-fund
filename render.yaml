@@ -1,0 +1,29 @@
+# Blueprint do Render. Segredos (sync:false) são digitados no painel, nunca no repositório.
+# Mantenha numInstances = 1 (fila do deployer e rate limits em memória).
+services:
+  - type: web
+    name: cotafund
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - { key: AWESOMEAPI_KEY, sync: false }
+      - { key: OPENAI_API_KEY, sync: false }
+      - { key: AGENT_MODEL, sync: false }
+      - { key: NEXT_PUBLIC_CHAIN_ID, value: "84532" }
+      - { key: NEXT_PUBLIC_DEPLOY_BLOCK, value: "66617218" }
+      - { key: NEXT_PUBLIC_EXPLORER_URL, value: "https://sepolia.basescan.org" }
+      - { key: NEXT_PUBLIC_ORACLE_SIGNER, value: "0xA55Bad3EaF58C4a8Fd9414911d2cD6BA48cb97ef" }
+      - { key: NEXT_PUBLIC_REQUIRE_OPERATOR_TOKEN, value: "0" }
+      - { key: NEXT_PUBLIC_RPC_URLS, sync: false }
+      - { key: DEPLOYER_PRIVATE_KEY, sync: false }
+      - { key: ORACLE_PRIVATE_KEY, sync: false }
+      - { key: GAS_TANK_PRIVATE_KEY, sync: false }
+      - { key: CDP_API_KEY_ID, sync: false }
+      - { key: CDP_API_KEY_SECRET, sync: false }
+      - { key: OPERATOR_TOKEN, sync: false }
+      - { key: GUEST_GAS_WEI, value: "200000000000000" }
+      - { key: ONBOARD_MAX_PER_HOUR, value: "30" }

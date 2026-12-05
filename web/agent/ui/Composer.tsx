@@ -1,0 +1,8 @@
+import { useEffect, useState, type FormEvent, type RefObject } from "react";
+import { Button } from "@/components/ui/button";
+export function Composer({ inputRef, disabled, busy, onSend, onStop, lastMessage }: { inputRef: RefObject<HTMLTextAreaElement | null>; disabled: boolean; busy: boolean; onSend: (text: string) => void; onStop: () => void; lastMessage: string }) {
+  const [text, setText] = useState("");
+  useEffect(() => { const el = inputRef.current; if (el) { el.style.height = "auto"; el.style.height = `${Math.min(el.scrollHeight, 144)}px`; } }, [text, inputRef]);
+  function submit(event: FormEvent) { event.preventDefault(); const value = text.trim(); if (value && !disabled && !busy) { onSend(value); setText(""); } }
+  return <form onSubmit={submit} className="space-y-2 border-t p-3"><p className="text-xs">A conversa é enviada à OpenAI; não digite chaves, senhas ou dados reais.</p><div className="flex items-end gap-2"><textarea ref={inputRef} aria-label="Mensagem para o assistente" aria-busy={busy} title="Enter envia; Shift+Enter insere uma linha" rows={1} className="min-h-11 max-h-36 min-w-0 flex-1 resize-none rounded-md border bg-[var(--surface-raised)] px-3 py-2 text-[var(--ink)]" value={text} onChange={event => setText(event.target.value)} onKeyDown={event => { if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); event.currentTarget.form?.requestSubmit(); } else if (event.key === "ArrowUp" && !text && lastMessage) { event.preventDefault(); setText(lastMessage); } }} disabled={disabled} readOnly={busy} />{busy ? <Button type="button" className="min-h-11" onClick={onStop}>Parar</Button> : <Button className="min-h-11" disabled={disabled || !text.trim()}>Enviar</Button>}</div></form>;
+}
